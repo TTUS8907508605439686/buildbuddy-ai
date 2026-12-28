@@ -7,6 +7,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.commands.Commands;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -37,6 +39,13 @@ public final class BuildBuddyClient {
     @EventBusSubscriber(modid = BuildBuddy.MOD_ID, value = Dist.CLIENT)
     public static final class ClientEvents {
         private ClientEvents() {}
+        @SubscribeEvent
+        public static void registerClientCommands(RegisterClientCommandsEvent event) {
+            event.getDispatcher().register(Commands.literal("buildbuddy").executes(context -> {
+                Minecraft.getInstance().setScreen(new BuildBuddyScreen());
+                return 1;
+            }));
+        }
         @SubscribeEvent
         public static void onClientTick(ClientTickEvent.Post event) {
             if (openMenu != null && openMenu.consumeClick()) Minecraft.getInstance().setScreen(new BuildBuddyScreen());
