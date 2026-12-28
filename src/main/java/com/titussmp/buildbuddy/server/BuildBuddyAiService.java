@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class BuildBuddyAiService {
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(12)).build();
-    private static final String DEFAULT_URL = "https://buildbuddy-ai.YOUR-WORKERS-SUBDOMAIN.workers.dev";
+    private static final String DEFAULT_URL = "https://buildbuddy-ai.titusf2014.workers.dev";
     private BuildBuddyAiService() {}
 
     public static CompletableFuture<String> ask(ServerPlayer player, String message) {
